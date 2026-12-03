@@ -1,0 +1,248 @@
+/* =====================================================================
+   STYLE BERSAMA KELOMPOK SJB  -  public/css/style.css
+   ---------------------------------------------------------------------
+   File ini PUNYA BERSAMA. Jangan diubah sendiri-sendiri.
+   Kalau butuh gaya khusus modulmu, taruh di public/css/modul-<nama>.css
+   lalu panggil lewat @push('styles') di view modulmu.
+   ===================================================================== */
+
+/* ---------- 1. Warna & ukuran (pakai var(...) ini, jangan kode warna baru) ---------- */
+:root {
+    --navy: #001432;        /* warna utama: sidebar, tombol utama, footer */
+    --navy-soft: #e7eaf0;   /* header tabel, badge */
+    --bg: #f7f5f2;          /* latar halaman */
+    --putih: #ffffff;
+    --garis: #e3ddd6;       /* border panel, input, tabel */
+    --teks: #263238;        /* teks biasa */
+    --muted: #6d7378;       /* teks abu-abu / keterangan */
+    --sukses-bg: #e8f2dc;
+    --sukses: #334719;
+    --error-bg: #f8dce7;
+    --error: #8b173f;
+    --danger: #c0392b;      /* tombol hapus */
+    --radius: 6px;
+    --sidebar-w: 232px;
+}
+
+/* ---------- 2. Dasar ---------- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 14px;
+    color: var(--teks);
+    background: var(--bg);
+}
+
+a { color: var(--navy); }
+
+h1 { font-size: 28px; margin: 0 0 8px; color: var(--navy); }
+h2, .section-title { font-size: 18px; margin: 32px 0 12px; color: var(--navy); }
+
+.muted { color: var(--muted); margin: 0 0 20px; }
+.crumb { font-size: 13px; color: var(--navy); margin-bottom: 12px; }
+.crumb a { text-decoration: none; }
+.inline { display: inline; margin: 0; }
+
+/* ---------- 3. Kerangka halaman (sidebar + konten + footer) ---------- */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--navy);
+    color: var(--putih);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar .logo { text-align: center; padding: 28px 16px 8px; }
+.sidebar .logo img { width: 72px; height: auto; }
+.sidebar .sub { text-align: center; margin-bottom: 22px; font-size: 13px; }
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    height: 45px;
+    padding: 0 34px;
+    margin-bottom: 8px;
+    color: var(--putih);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+.sidebar a:hover { background: rgba(255, 255, 255, .08); }
+.sidebar a.active { background: var(--putih); color: var(--navy); font-weight: 600; }
+
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+    background: var(--putih);
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--garis);
+}
+
+main { flex: 1; padding: 26px 30px; }
+
+.footer {
+    background: var(--navy);
+    color: var(--putih);
+    padding: 18px 30px;
+    font-size: 13px;
+}
+.footer p { margin: 4px 0; }
+
+/* ---------- 4. Tombol ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid var(--navy);
+    border-radius: var(--radius);
+    background: var(--putih);
+    color: var(--navy);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover { opacity: .88; }
+.btn-primary { background: var(--navy); color: var(--putih); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+
+/* ---------- 5. Baris cari / filter / tombol tambah ---------- */
+.toolbar { display: flex; gap: 12px; margin: 24px 0 16px; flex-wrap: wrap; }
+.toolbar .input:first-child { flex: 1; }
+
+.input,
+.field input:not([type=checkbox]):not([type=radio]),
+.field select,
+.field textarea {
+    font: inherit;
+    padding: 11px 12px;
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--putih);
+    color: var(--teks);
+    min-width: 0;
+}
+.input:focus,
+.field input:not([type=checkbox]):not([type=radio]):focus,
+.field select:focus,
+.field textarea:focus { outline: none; border-color: var(--navy); }
+
+/* ---------- 6. Panel & tabel ---------- */
+.panel {
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.panel-body { padding: 24px; }
+
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.table-wrap th,
+.table-wrap td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--garis);
+    font-size: 14px;
+}
+.table-wrap th { background: var(--navy-soft); color: var(--navy); font-weight: 600; }
+.table-wrap tbody tr:hover { background: #fbfaf8; }
+.table-info { padding: 15px; color: var(--muted); font-size: 13px; }
+
+.row-actions { display: flex; gap: 6px; align-items: center; }
+.row-actions form { margin: 0; }
+
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+
+.badge,
+.status {
+    display: inline-block;
+    background: var(--navy-soft);
+    color: var(--navy);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 1px;
+    font-size: 12px;
+}
+.status { border-radius: 14px; }
+
+/* ---------- 7. Form ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.field label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.field input:not([type=checkbox]):not([type=radio]),
+.field select,
+.field textarea { width: 100%; }
+.field.full { grid-column: 1 / -1; }
+.error-text { color: var(--error); font-size: 12px; margin-top: 6px; }
+.form-actions { display: flex; gap: 10px; margin-top: 24px; }
+
+/* ---------- 8. Pesan (alert) ---------- */
+.alert { padding: 12px 15px; margin: 16px 0; border-radius: var(--radius); }
+.alert-success { background: var(--sukses-bg); color: var(--sukses); }
+.alert-error { background: var(--error-bg); color: var(--error); }
+.alert ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* ---------- 9. Halaman detail (show) ---------- */
+.detail dt { font-weight: 600; margin-top: 16px; }
+.detail dd { margin: 6px 0 0; color: var(--muted); }
+
+/* ---------- 10. Tab (dipakai modul Staff: Data / Jadwal) ---------- */
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.tab {
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--navy-soft);
+}
+.tab.active { background: var(--navy); color: var(--putih); }
+
+/* ---------- 11. Halaman login ---------- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.login-head { background: var(--navy); color: var(--putih); text-align: center; padding: 26px 20px; }
+.login-head img { width: 80px; height: auto; }
+.login-head p { margin: 10px 0 0; font-size: 14px; }
+.login-card form { padding: 26px; }
+.login-card .field { margin-bottom: 18px; }
+.login-card .btn { width: 100%; }
+.checks {
+    display: flex; flex-wrap: wrap; gap: 18px; padding: 12px;
+    border: 1px solid var(--garis); border-radius: var(--radius); background: var(--putih);
+}
+.checks label, .remember { font-weight: 400; }
+.remember { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+
+/* ---------- 12. Layar kecil ---------- */
+@media (max-width: 850px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; min-width: 0; }
+    .sidebar a { padding: 0 20px; }
+    main { padding: 20px 14px; }
+    .topbar { padding: 15px; flex-wrap: wrap; }
+    .form-grid { grid-template-columns: 1fr; }
+}
