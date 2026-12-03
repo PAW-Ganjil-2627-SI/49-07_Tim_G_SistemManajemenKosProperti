@@ -13,13 +13,19 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Dipakai di view: @if (auth()->user()->isAdmin()) ... @endif
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

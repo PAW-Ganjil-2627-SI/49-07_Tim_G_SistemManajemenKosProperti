@@ -7,22 +7,24 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    // Tampilkan halaman login
     public function showLogin()
     {
         return view('auth.login');
     }
 
+    // Cek username + password
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        $kredensial = $request->validate([
             'username' => ['required', 'string'],
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($kredensial, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('kamar.index'));
+            return redirect()->intended(route('beranda'));
         }
 
         return back()
@@ -30,6 +32,7 @@ class AuthController extends Controller
             ->onlyInput('username');
     }
 
+    // Keluar
     public function logout(Request $request)
     {
         Auth::logout();

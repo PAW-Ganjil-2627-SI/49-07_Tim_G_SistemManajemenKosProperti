@@ -31,7 +31,7 @@ class KamarController extends Controller
 
     public function create()
     {
-        return view('kamar.form', ['kamar' => new Kamar(), 'mode' => 'tambah']);
+        return view('kamar.create', ['kamar' => new Kamar()]);
     }
 
     public function store(Request $request)
@@ -50,7 +50,7 @@ class KamarController extends Controller
 
     public function edit(Kamar $kamar)
     {
-        return view('kamar.form', ['kamar' => $kamar, 'mode' => 'ubah']);
+        return view('kamar.edit', compact('kamar'));
     }
 
     public function update(Request $request, Kamar $kamar)

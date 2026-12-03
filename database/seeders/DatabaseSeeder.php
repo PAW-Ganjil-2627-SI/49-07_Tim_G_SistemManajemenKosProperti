@@ -9,14 +9,18 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Akun login bersama (password otomatis di-hash oleh model User)
         User::updateOrCreate(
-            ['username' => 'adminlaila'],
-            ['password' => 'nugraha', 'role' => 'admin']
+            ['username' => 'admin'],
+            ['password' => 'admin12345', 'role' => 'admin']
         );
 
         User::updateOrCreate(
-            ['username' => 'petugaslaila'],
-            ['password' => 'nugraha', 'role' => 'petugas']
+            ['username' => 'staff'],
+            ['password' => 'staff12345', 'role' => 'staff']
         );
+
+        // Seeder data contoh tiap modul (opsional), contoh:
+        // $this->call(KamarSeeder::class);
     }
 }
