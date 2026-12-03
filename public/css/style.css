@@ -1,180 +1,248 @@
+/* =====================================================================
+   STYLE BERSAMA KELOMPOK SJB  -  public/css/style.css
+   ---------------------------------------------------------------------
+   File ini PUNYA BERSAMA. Jangan diubah sendiri-sendiri.
+   Kalau butuh gaya khusus modulmu, taruh di public/css/modul-<nama>.css
+   lalu panggil lewat @push('styles') di view modulmu.
+   ===================================================================== */
 
+/* ---------- 1. Warna & ukuran (pakai var(...) ini, jangan kode warna baru) ---------- */
 :root {
-  --navy: #0a1a3f;
-  --abu: #f1f1f1;
-  --garis: #e6e6e6;
-  --teks: #1b1b1b;
+    --navy: #001432;        /* warna utama: sidebar, tombol utama, footer */
+    --navy-soft: #e7eaf0;   /* header tabel, badge */
+    --bg: #f7f5f2;          /* latar halaman */
+    --putih: #ffffff;
+    --garis: #e3ddd6;       /* border panel, input, tabel */
+    --teks: #263238;        /* teks biasa */
+    --muted: #6d7378;       /* teks abu-abu / keterangan */
+    --sukses-bg: #e8f2dc;
+    --sukses: #334719;
+    --error-bg: #f8dce7;
+    --error: #8b173f;
+    --danger: #c0392b;      /* tombol hapus */
+    --radius: 6px;
+    --sidebar-w: 232px;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-body { background: #fff; color: var(--navy); }
-a { text-decoration: none; }
 
-/* ===== Layout ===== */
-.layout { display: flex; min-height: calc(100vh - 220px); }
+/* ---------- 2. Dasar ---------- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 14px;
+    color: var(--teks);
+    background: var(--bg);
+}
+
+a { color: var(--navy); }
+
+h1 { font-size: 28px; margin: 0 0 8px; color: var(--navy); }
+h2, .section-title { font-size: 18px; margin: 32px 0 12px; color: var(--navy); }
+
+.muted { color: var(--muted); margin: 0 0 20px; }
+.crumb { font-size: 13px; color: var(--navy); margin-bottom: 12px; }
+.crumb a { text-decoration: none; }
+.inline { display: inline; margin: 0; }
+
+/* ---------- 3. Kerangka halaman (sidebar + konten + footer) ---------- */
+.layout { display: flex; min-height: 100vh; }
+
 .sidebar {
-  width: 190px; flex-shrink: 0;
-  border-right: 1px solid var(--garis);
-  padding-top: 24px;
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--navy);
+    color: var(--putih);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
 }
-.logo { display: block; padding: 0 24px 28px; }
-.logo img { height: 72px; }
-.sidebar nav a {
-  display: block; padding: 14px 24px;
-  font-size: 13px; color: #b5b9c4;
-  transition: .2s;
-}
-.sidebar nav a:hover { color: var(--navy); }
-.sidebar nav a.aktif { background: var(--navy); color: #fff; font-weight: 500; }
 
-.konten { flex: 1; padding: 40px 60px 60px; min-width: 0; }
-.judul { font-size: 18px; font-weight: 600; margin-bottom: 28px; }
-.sub { font-size: 16px; font-weight: 600; margin: 40px 0 16px; }
+.sidebar .logo { text-align: center; padding: 28px 16px 8px; }
+.sidebar .logo img { width: 72px; height: auto; }
+.sidebar .sub { text-align: center; margin-bottom: 22px; font-size: 13px; }
 
-/* ===== Form ===== */
-.form-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 24px 48px;
+.sidebar a {
+    display: flex;
+    align-items: center;
+    height: 45px;
+    padding: 0 34px;
+    margin-bottom: 8px;
+    color: var(--putih);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
 }
-.field label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 8px; }
-.field input, .field select {
-  width: 100%; padding: 13px 14px;
-  background: var(--abu); border: 1px solid transparent; border-radius: 6px;
-  font-size: 13px; color: var(--teks); outline: none;
-}
-.field input:focus, .field select:focus { border-color: var(--navy); background: #fff; }
-.field input[readonly] { color: #555; cursor: default; }
-.aksi { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: 10px; }
-.aksi.kiri { justify-content: flex-start; margin-top: 32px; }
+.sidebar a:hover { background: rgba(255, 255, 255, .08); }
+.sidebar a.active { background: var(--putih); color: var(--navy); font-weight: 600; }
 
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+    background: var(--putih);
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--garis);
+}
+
+main { flex: 1; padding: 26px 30px; }
+
+.footer {
+    background: var(--navy);
+    color: var(--putih);
+    padding: 18px 30px;
+    font-size: 13px;
+}
+.footer p { margin: 4px 0; }
+
+/* ---------- 4. Tombol ---------- */
 .btn {
-  display: inline-block; padding: 12px 22px;
-  background: var(--navy); color: #fff; border: 1px solid var(--navy);
-  border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
-  transition: .2s;
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid var(--navy);
+    border-radius: var(--radius);
+    background: var(--putih);
+    color: var(--navy);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
 }
 .btn:hover { opacity: .88; }
-.btn-outline { background: #fff; color: var(--navy); }
+.btn-primary { background: var(--navy); color: var(--putih); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
 
-.alert { transition: opacity .5s; padding: 12px 16px; border-radius: 6px; font-size: 13px; margin-bottom: 24px; }
-.alert.sukses { background: #e7f6ec; color: #1d6b3a; }
-.alert.gagal  { background: #fdeaea; color: #a12626; }
+/* ---------- 5. Baris cari / filter / tombol tambah ---------- */
+.toolbar { display: flex; gap: 12px; margin: 24px 0 16px; flex-wrap: wrap; }
+.toolbar .input:first-child { flex: 1; }
 
-/* ===== Tabel (Read) ===== */
-.tabel-wrap { overflow-x: auto; }
-.tabel { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tabel th { background: var(--navy); color: #fff; padding: 13px; text-align: left; font-weight: 500; }
-.tabel td { padding: 13px; border-bottom: 1px solid var(--garis); color: var(--teks); }
-.tabel tbody tr:hover { background: #f7f8fb; }
-.link { color: var(--navy); font-weight: 500; text-decoration: underline; }
-.kosong { text-align: center; color: #888; padding: 20px; font-size: 13px; }
-
-/* ===== Profil ===== */
-.profil {
-  width: 230px; background: var(--abu); border-radius: 12px;
-  padding: 16px; text-align: center; margin-bottom: 36px;
+.input,
+.field input:not([type=checkbox]):not([type=radio]),
+.field select,
+.field textarea {
+    font: inherit;
+    padding: 11px 12px;
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--putih);
+    color: var(--teks);
+    min-width: 0;
 }
-.profil img, .profil .avatar {
-  width: 100%; height: 230px; border-radius: 10px; object-fit: cover;
+.input:focus,
+.field input:not([type=checkbox]):not([type=radio]):focus,
+.field select:focus,
+.field textarea:focus { outline: none; border-color: var(--navy); }
+
+/* ---------- 6. Panel & tabel ---------- */
+.panel {
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    overflow: hidden;
 }
-.avatar {
-  display: flex; align-items: center; justify-content: center;
-  background: var(--navy); color: #fff; font-size: 64px; font-weight: 600;
+.panel-body { padding: 24px; }
+
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.table-wrap th,
+.table-wrap td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--garis);
+    font-size: 14px;
 }
-.profil h3 { font-size: 14px; margin: 14px 0 6px; }
-.profil p { font-size: 11px; color: #555; line-height: 1.6; }
+.table-wrap th { background: var(--navy-soft); color: var(--navy); font-weight: 600; }
+.table-wrap tbody tr:hover { background: #fbfaf8; }
+.table-info { padding: 15px; color: var(--muted); font-size: 13px; }
 
-/* ===== Jadwal ===== */
-.jadwal { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.kartu-hari { border-radius: 8px; overflow: hidden; background: var(--abu); }
-.hari { background: var(--navy); color: #fff; text-align: center; padding: 8px; font-size: 12px; font-weight: 500; }
-.jam { padding: 16px 10px; text-align: center; font-size: 12px; }
-.jam span { display: block; margin: 4px 0; }
+.row-actions { display: flex; gap: 6px; align-items: center; }
+.row-actions form { margin: 0; }
 
-/* ===== Footer ===== */
-.footer { background: var(--navy); color: #fff; padding: 40px 60px 24px; }
-.footer-isi { display: flex; gap: 60px; align-items: flex-start; }
-.footer-logo { height: 52px; }
-.footer-menu { display: flex; gap: 48px; flex-wrap: wrap; }
-.footer-menu h4 { font-size: 13px; margin-bottom: 10px; }
-.footer-menu a { display: block; color: #d6dbea; font-size: 12px; margin-bottom: 6px; }
-.footer-menu a:hover { color: #fff; }
-.footer-copy { text-align: center; font-size: 11px; margin-top: 36px; }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
 
-/* ===== Responsive ===== */
-@media (max-width: 800px) {
-  .layout { flex-direction: column; }
-  .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--garis); }
-  .sidebar nav { display: flex; overflow-x: auto; }
-  .konten { padding: 24px 20px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .footer-isi { flex-direction: column; gap: 24px; }
+.badge,
+.status {
+    display: inline-block;
+    background: var(--navy-soft);
+    color: var(--navy);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 1px;
+    font-size: 12px;
 }
+.status { border-radius: 14px; }
 
-/* ===== Tabs ===== */
-.tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+/* ---------- 7. Form ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.field label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.field input:not([type=checkbox]):not([type=radio]),
+.field select,
+.field textarea { width: 100%; }
+.field.full { grid-column: 1 / -1; }
+.error-text { color: var(--error); font-size: 12px; margin-top: 6px; }
+.form-actions { display: flex; gap: 10px; margin-top: 24px; }
+
+/* ---------- 8. Pesan (alert) ---------- */
+.alert { padding: 12px 15px; margin: 16px 0; border-radius: var(--radius); }
+.alert-success { background: var(--sukses-bg); color: var(--sukses); }
+.alert-error { background: var(--error-bg); color: var(--error); }
+.alert ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* ---------- 9. Halaman detail (show) ---------- */
+.detail dt { font-weight: 600; margin-top: 16px; }
+.detail dd { margin: 6px 0 0; color: var(--muted); }
+
+/* ---------- 10. Tab (dipakai modul Staff: Data / Jadwal) ---------- */
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; }
 .tab {
-  padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 500;
-  color: #8a90a0; background: var(--abu);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--navy-soft);
 }
-.tab:hover { color: var(--navy); }
-.tab.aktif { background: var(--navy); color: #fff; }
+.tab.active { background: var(--navy); color: var(--putih); }
 
-/* ===== Kalender mingguan (gaya Notion) ===== */
-.kal-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-.kal-judul { font-size: 14px; font-weight: 600; }
-.legend { display: flex; gap: 8px; }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; }
-.t1 { background: #dbeafe; color: #1e4fa3; }
-.t2 { background: #dcf3e4; color: #1d6b3a; }
-.t3 { background: #fde8d3; color: #a8560f; }
-
-.kal-wrap { overflow-x: auto; border: 1px solid var(--garis); border-radius: 8px; }
-.kal { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); min-width: 1050px; }
-.hari-kol { border-right: 1px solid var(--garis); padding: 0 8px 12px; min-height: 380px; }
-.hari-kol:last-child { border-right: 0; }
-.hari-head {
-  display: flex; align-items: baseline; gap: 8px;
-  padding: 12px 4px; margin-bottom: 8px; border-bottom: 1px solid var(--garis);
+/* ---------- 11. Halaman login ---------- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
 }
-.hari-head .nm { font-size: 12px; font-weight: 600; }
-.hari-head .tgl { font-size: 12px; color: #8a90a0; }
-.hari-ini { background: #f7f9ff; }
-.hari-ini .tgl {
-  background: #e5484d; color: #fff; border-radius: 50%;
-  width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    overflow: hidden;
 }
-
-.kartu {
-  display: flex; flex-direction: column; gap: 4px;
-  background: #fff; border: 1px solid var(--garis); border-left: 4px solid;
-  border-radius: 6px; padding: 8px 10px; margin-bottom: 8px;
-  box-shadow: 0 1px 2px rgba(10,26,63,.06);
+.login-head { background: var(--navy); color: var(--putih); text-align: center; padding: 26px 20px; }
+.login-head img { width: 80px; height: auto; }
+.login-head p { margin: 10px 0 0; font-size: 14px; }
+.login-card form { padding: 26px; }
+.login-card .field { margin-bottom: 18px; }
+.login-card .btn { width: 100%; }
+.checks {
+    display: flex; flex-wrap: wrap; gap: 18px; padding: 12px;
+    border: 1px solid var(--garis); border-radius: var(--radius); background: var(--putih);
 }
-.kartu strong { font-size: 12px; color: var(--teks); font-weight: 500; }
-.kartu .waktu { font-size: 11px; color: #6b7280; }
-.kartu .tag { align-self: flex-start; }
-.kartu.l1 { border-left-color: #3b82f6; }
-.kartu.l2 { border-left-color: #22a355; }
-.kartu.l3 { border-left-color: #f08a24; }
+.checks label, .remember { font-weight: 400; }
+.remember { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
 
-/* ===== Tombol aksi tabel (Edit / Hapus) - tambahan untuk Laravel ===== */
-.sel-aksi { display: flex; gap: 8px; align-items: center; }
-.sel-aksi form { margin: 0; }
-.btn-kecil {
-  display: inline-block; padding: 6px 12px;
-  background: var(--navy); color: #fff; border: 1px solid var(--navy);
-  border-radius: 6px; font-size: 11px; font-weight: 500; cursor: pointer;
+/* ---------- 12. Layar kecil ---------- */
+@media (max-width: 850px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; min-width: 0; }
+    .sidebar a { padding: 0 20px; }
+    main { padding: 20px 14px; }
+    .topbar { padding: 15px; flex-wrap: wrap; }
+    .form-grid { grid-template-columns: 1fr; }
 }
-.btn-kecil:hover { opacity: .88; }
-.btn-hapus { background: #fff; color: #a12626; border-color: #a12626; }
-
-/* ---------- Topbar (nama + role) ---------- */
-.topbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:16px}
-.topbar form{margin:0}
-.topbar-user{font-weight:500}
-
-/* ---------- Halaman login ---------- */
-.login-body{display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'Poppins',sans-serif}
-.login-box{width:100%;max-width:380px;padding:28px;border:1px solid #ddd;border-radius:12px}
-.login-form .field{margin-bottom:14px}
-.login-error{background:#fde8e8;color:#b42318;padding:10px 12px;border-radius:8px;margin-bottom:14px}

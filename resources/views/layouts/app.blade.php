@@ -1,47 +1,64 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@yield('title') - Kos SJB</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') - Kos SJB</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    {{-- CSS khusus modul (opsional) masuk lewat @push('styles') --}}
+    @stack('styles')
 </head>
 <body>
+@php
+    // Menu sidebar. Format: [teks menu, nama route halaman utama, pola route biar menu nyala]
+    // Kalau route modul belum ada (belum di-merge), link otomatis jadi "#" jadi tidak error.
+    $menu = [
+        ['Master Kamar',    'kamar.index',    'kamar.*'],
+        ['Data Penghuni',   'penghuni.index', 'penghuni.*'],
+        ['Staff',           'staff.index',    'staff.*'],
+        ['Inventaris Aset', 'aset.index',     'aset.*'],
+    ];
+@endphp
 <div class="layout">
-  <aside class="sidebar">
-    <a href="{{ route('staff.index') }}" class="logo"><img src="{{ asset('img/logo.png') }}" alt="SJB"></a>
-    <nav>
-      <a href="#">Beranda</a>
-      <a href="#">Tipe Kamar</a>
-      <a href="{{ route('staff.index') }}" class="aktif">Staff</a>
-      <a href="#">Fasilitas</a>
-      <a href="#">Penghuni</a>
-    </nav>
-  </aside>
-  <main class="konten">
-    <div class="topbar">
-      <span class="topbar-user">{{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})</span>
-      <form action="{{ route('logout') }}" method="post">
-        @csrf
-        <button type="submit" class="btn-kecil">Logout</button>
-      </form>
-    </div>
-    @yield('content')
-  </main>
-</div>
+    <aside class="sidebar">
+        <div class="logo"><img src="{{ asset('img/logo-sjb.png') }}" alt="Logo SJB"></div>
+        <div class="sub">Kelola Kos SJB</div>
+        @foreach ($menu as [$teks, $namaRoute, $pola])
+            <a href="{{ Route::has($namaRoute) ? route($namaRoute) : '#' }}"
+               class="{{ request()->routeIs($pola) ? 'active' : '' }}">{{ $teks }}</a>
+        @endforeach
+    </aside>
 
-<footer class="footer">
-  <div class="footer-isi">
-    <div class="footer-menu">
-      <div><h4>Beranda</h4><a href="#">Tentang Kami</a><a href="#">Dokumentasi</a></div>
-      <div><h4>Tipe Kamar</h4><a href="#">Reguler</a><a href="#">Premium</a><a href="#">Platinum</a></div>
-      <div><h4>Staff</h4><a href="{{ route('staff.index') }}">Tabel Staff</a><a href="{{ route('jadwal') }}">Jadwal Staff</a></div>
-      <div><h4>Fasilitas</h4><a href="#">Fasilitas Lantai 1</a><a href="#">Fasilitas Lantai 2</a><a href="#">Fasilitas Lantai 3</a></div>
-      <div><h4>Booking</h4><a href="#">Daftar</a><a href="#">Biodata Penghuni</a></div>
+    <div class="content">
+        <header class="topbar">
+            <span>Sistem Manajemen Kos &amp; Properti</span>
+            <span>
+                Halo, <strong>{{ auth()->user()->username }}</strong> ({{ ucfirst(auth()->user()->role) }})
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="btn btn-sm">Keluar</button>
+                </form>
+            </span>
+        </header>
+
+        <main>
+            @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-error">{{ session('error') }}</div>
+            @endif
+
+            @yield('content')
+        </main>
+
+        <footer class="footer">
+            {{-- Tiap modul isi @section('footer') dengan Nama | NIM | Kelas - Modul --}}
+            @yield('footer')
+            <p>Kelompok SJB | Studi Kasus Sistem Manajemen Kos &amp; Properti</p>
+        </footer>
     </div>
-  </div>
-  <p class="footer-copy">Greenaura Natharina Sunardi | 102022530043 | Kelompok SJB | Modul House keeper/Staff</p>
-</footer>
+</div>
 </body>
 </html>

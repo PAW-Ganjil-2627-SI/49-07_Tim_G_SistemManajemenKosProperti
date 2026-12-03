@@ -3,27 +3,24 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // akun untuk testing role (password: password)
+        // Akun login bersama (password otomatis di-hash oleh model User)
         User::updateOrCreate(
-            ['email' => 'admin@sjb.test'],
-            ['name' => 'Admin SJB', 'password' => 'password', 'role' => 'admin']
+            ['username' => 'admin'],
+            ['password' => 'admin12345', 'role' => 'admin']
         );
 
         User::updateOrCreate(
-            ['email' => 'staff@sjb.test'],
-            ['name' => 'Petugas SJB', 'password' => 'password', 'role' => 'staff']
+            ['username' => 'staff'],
+            ['password' => 'staff12345', 'role' => 'staff']
         );
+
+        // Seeder data contoh tiap modul (opsional), contoh:
+        // $this->call(KamarSeeder::class);
     }
 }

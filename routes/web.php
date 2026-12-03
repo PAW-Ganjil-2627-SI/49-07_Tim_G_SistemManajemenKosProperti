@@ -1,30 +1,50 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
-// ---------- Login / Logout ----------
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
-Route::post('/login', [AuthController::class, 'login'])->name('login.proses')->middleware('guest');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+/*
+|--------------------------------------------------------------------------
+| ATURAN FILE INI (baca dulu!)
+|--------------------------------------------------------------------------
+| - Bagian AUTH punya bersama: jangan diubah.
+| - Tiap orang HANYA menulis di dalam blok modulnya sendiri.
+| - Tulis nama controller lengkap (\App\Http\Controllers\NamaController::class),
+|   JANGAN menambah baris "use" di atas -> biar tidak bentrok (conflict).
+| - Hapus data = khusus admin -> pakai ->middleware('role:admin').
+*/
 
-// halaman awal -> daftar staff (kalau belum login, otomatis diarahkan ke login oleh middleware auth)
-Route::redirect('/', '/staff');
+// ===== AUTH (bersama - jangan diubah) =====
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
+});
 
-// ---------- Semua halaman modul wajib login (guest dialihkan ke login) ----------
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// ===== SEMUA HALAMAN MODUL (wajib login) =====
 Route::middleware('auth')->group(function () {
 
-    // admin + staff: lihat, tambah, ubah
-    Route::resource('staff', StaffController::class)
-        ->only(['index', 'store', 'edit', 'update'])
-        ->parameters(['staff' => 'staff']);
+    // Halaman awal setelah login
+    Route::redirect('/', '/kamar')->name('beranda');
 
-    // halaman jadwal staff
-    Route::view('/jadwal-staff', 'jadwal')->name('jadwal');
+    // ===== MODUL MASTER KAMAR (Laila) =====
+    Route::resource('kamar', \App\Http\Controllers\KamarController::class)->except(['destroy']);
+    Route::delete('kamar/{kamar}', [\App\Http\Controllers\KamarController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('kamar.destroy');
+    // ===== AKHIR MODUL MASTER KAMAR =====
 
-    // hapus: HANYA admin
-    Route::delete('/staff/{staff}', [StaffController::class, 'destroy'])
-        ->name('staff.destroy')
-        ->middleware('role:admin');
+    // ===== MODUL DATA PENGHUNI (Nadiya) =====
+    // (diisi Nadiya)
+    // ===== AKHIR MODUL DATA PENGHUNI =====
+
+    // ===== MODUL STAFF / HOUSEKEEPER (Greenaura) =====
+    // (diisi Greenaura)
+    // ===== AKHIR MODUL STAFF =====
+
+    // ===== MODUL INVENTARIS ASET (Evania) =====
+    // (diisi Evania)
+    // ===== AKHIR MODUL INVENTARIS ASET =====
+
 });
