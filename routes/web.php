@@ -36,7 +36,11 @@ Route::middleware('auth')->group(function () {
     // ===== AKHIR MODUL MASTER KAMAR =====
 
     // ===== MODUL DATA PENGHUNI (Nadiya) =====
-    // (diisi Nadiya)
+    Route::resource('penghuni', \App\Http\Controllers\PenghuniController::class)
+        ->except(['destroy']);
+    Route::delete('penghuni/{penghuni}', [\App\Http\Controllers\PenghuniController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('penghuni.destroy');
     // ===== AKHIR MODUL DATA PENGHUNI =====
 
     // ===== MODUL STAFF / HOUSEKEEPER (Greenaura) =====
@@ -46,7 +50,12 @@ Route::middleware('auth')->group(function () {
     // ===== AKHIR MODUL STAFF =====
 
     // ===== MODUL INVENTARIS ASET (Evania) =====
-    // (diisi Evania)
+Route::resource('inventaris', \App\Http\Controllers\InventarisController::class)
+        ->parameters(['inventaris' => 'inventaris'])
+        ->except(['destroy']);
+    Route::delete('inventaris/{inventaris}', [\App\Http\Controllers\InventarisController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('inventaris.destroy');
     // ===== AKHIR MODUL INVENTARIS ASET =====
 
 });
