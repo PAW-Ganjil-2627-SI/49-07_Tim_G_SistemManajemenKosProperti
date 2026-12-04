@@ -13,6 +13,5 @@ Route::name('api.')->group(function () {
     Route::apiResource('staff', \App\Http\Controllers\Api\StaffController::class);
 
     // ===== Evania - Inventaris Aset =====
-    Route::apiResource('inventaris', \App\Http\Controllers\Api\InventarisController::class)
-        ->parameters(['inventaris' => 'inventaris']);
+    Route::apiResource('inventaris', \App\Http\Controllers\Api\InventarisController::class)->parameters(['inventaris' => 'inventaris']);
 });
