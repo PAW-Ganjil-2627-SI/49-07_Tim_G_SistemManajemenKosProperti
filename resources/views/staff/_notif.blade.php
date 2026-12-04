@@ -1,17 +1,8 @@
-@if (session('pesan'))
-  <div class="alert {{ session('pesan')['tipe'] }}" id="notif">{{ session('pesan')['teks'] }}</div>
-  <script>
-    setTimeout(function () {
-      var n = document.getElementById('notif');
-      if (!n) return;
-      n.style.opacity = '0';
-      setTimeout(function () { n.style.display = 'none'; }, 500);
-    }, 3000);
-  </script>
-@endif
-
+@section('footer')
+<p>Greenaura Natharina Sunardi | 102022530043 | SI-49-07 | Modul Staff</p>
+@endsection
 @if ($errors->any())
-  <div class="alert gagal">
+  <div class="alert alert-error">
     @foreach ($errors->all() as $e)
       <div>{{ $e }}</div>
     @endforeach

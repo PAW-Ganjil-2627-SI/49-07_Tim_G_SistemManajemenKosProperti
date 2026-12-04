@@ -44,7 +44,9 @@ Route::middleware('auth')->group(function () {
     // ===== AKHIR MODUL DATA PENGHUNI =====
 
     // ===== MODUL STAFF / HOUSEKEEPER (Greenaura) =====
-    // (diisi Greenaura)
+    Route::view('/staff/jadwal', 'staff.jadwal')->name('staff.jadwal');
+    Route::resource('staff', \App\Http\Controllers\StaffController::class)->only(['index', 'store', 'edit', 'update'])->parameters(['staff' => 'staff']);
+    Route::delete('/staff/{staff}', [\App\Http\Controllers\StaffController::class, 'destroy'])->middleware('role:admin')->name('staff.destroy');
     // ===== AKHIR MODUL STAFF =====
 
     // ===== MODUL INVENTARIS ASET (Evania) =====
