@@ -1,14 +1,19 @@
 @extends('layouts.app')
-
+@section('footer')
+<p>Greenaura Natharina Sunardi | 102022530043 | SI-49-07 | Modul Staff</p>
+@endsection
+@push('styles')
+  <link rel="stylesheet" href="{{ asset('css/modul-staff.css') }}">
+@endpush
 @section('title', 'Jadwal Staff')
 
 @section('content')
     <div class="tabs">
       <a href="{{ route('staff.index') }}" class="tab">Data Staff</a>
-      <a href="{{ route('jadwal') }}" class="tab aktif">Jadwal Staff</a>
+      <a href="{{ route('staff.jadwal') }}" class="tab active">Jadwal Staff</a>
     </div>
 
-    <h1 class="judul">Jadwal Staff</h1>
+    <h1>Jadwal Staff</h1>
 
     <div class="kal-bar">
       <span class="kal-judul">12 &ndash; 18 Oktober 2026</span>

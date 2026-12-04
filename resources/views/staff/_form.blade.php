@@ -1,3 +1,6 @@
+@section('footer')
+<p>Greenaura Natharina Sunardi | 102022530043 | SI-49-07 | Modul Staff</p>
+@endsection
 <div class="field">
   <label for="nama">Nama</label>
   <input type="text" id="nama" name="nama" value="{{ old('nama', $staff->nama ?? '') }}" required>

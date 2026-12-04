@@ -34,7 +34,7 @@ class StaffController extends Controller
         Staff::create($request->validate($this->aturan()));
 
         return redirect()->route('staff.index')
-            ->with('pesan', ['tipe' => 'sukses', 'teks' => 'Data staff berhasil disimpan.']);
+            ->with('success', 'Data staff berhasil disimpan.');
     }
 
     // UPDATE (1): tampilkan form edit
