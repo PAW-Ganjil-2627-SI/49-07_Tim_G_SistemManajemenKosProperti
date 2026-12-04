@@ -17,7 +17,7 @@
         ['Master Kamar',    'kamar.index',    'kamar.*'],
         ['Data Penghuni',   'penghuni.index', 'penghuni.*'],
         ['Staff',           'staff.index',    'staff.*'],
-        ['Inventaris Aset', 'aset.index',     'aset.*'],
+        ['Inventaris Aset', 'inventaris.index', 'inventaris.*'],
     ];
 @endphp
 <div class="layout">

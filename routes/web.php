@@ -44,7 +44,12 @@ Route::middleware('auth')->group(function () {
     // ===== AKHIR MODUL STAFF =====
 
     // ===== MODUL INVENTARIS ASET (Evania) =====
-    // (diisi Evania)
+Route::resource('inventaris', \App\Http\Controllers\InventarisController::class)
+        ->parameters(['inventaris' => 'inventaris'])
+        ->except(['destroy']);
+    Route::delete('inventaris/{inventaris}', [\App\Http\Controllers\InventarisController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('inventaris.destroy');
     // ===== AKHIR MODUL INVENTARIS ASET =====
 
 });
