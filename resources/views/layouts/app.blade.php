@@ -6,13 +6,10 @@
     <title>@yield('title') - Kos SJB</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    {{-- CSS khusus modul (opsional) masuk lewat @push('styles') --}}
     @stack('styles')
 </head>
 <body>
 @php
-    // Menu sidebar. Format: [teks menu, nama route halaman utama, pola route biar menu nyala]
-    // Kalau route modul belum ada (belum di-merge), link otomatis jadi "#" jadi tidak error.
     $menu = [
         ['Master Kamar',    'kamar.index',    'kamar.*'],
         ['Data Penghuni',   'penghuni.index', 'penghuni.*'],
