@@ -9,7 +9,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun login bersama (password otomatis di-hash oleh model User)
+        // Akun login bersama
         User::updateOrCreate(
             ['username' => 'admin'],
             ['password' => 'admin12345', 'role' => 'admin']
@@ -20,7 +20,12 @@ class DatabaseSeeder extends Seeder
             ['password' => 'staff12345', 'role' => 'staff']
         );
 
-        // Seeder data contoh tiap modul (opsional), contoh:
-        // $this->call(KamarSeeder::class);
+        // Data contoh tiap modul
+        $this->call([
+            KamarSeeder::class,
+            PenghuniSeeder::class,
+            StaffSeeder::class,
+            InventarisSeeder::class,
+        ]);
     }
 }
