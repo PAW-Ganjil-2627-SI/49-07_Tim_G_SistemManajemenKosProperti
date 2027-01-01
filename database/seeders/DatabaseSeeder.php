@@ -9,7 +9,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun login bersama
         User::updateOrCreate(
             ['username' => 'admin'],
             ['password' => 'admin12345', 'role' => 'admin']
@@ -19,5 +18,12 @@ class DatabaseSeeder extends Seeder
             ['username' => 'staff'],
             ['password' => 'staff12345', 'role' => 'staff']
         );
+
+        $this->call([
+            KamarSeeder::class,
+            PenghuniSeeder::class,
+            StaffSeeder::class,
+            InventarisSeeder::class,
+        ]);
     }
 }
