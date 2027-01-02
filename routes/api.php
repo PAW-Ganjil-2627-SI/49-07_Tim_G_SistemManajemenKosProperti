@@ -3,15 +3,15 @@
 use Illuminate\Support\Facades\Route;
 
 Route::name('api.')->group(function () {
-    // ===== Laila - Master Kamar =====
+    // MODUL MASTER KAMAR
     Route::apiResource('kamar', \App\Http\Controllers\Api\KamarController::class);
 
-    // ===== Nadiya - Data Penghuni =====
+    // MODULDATA PENGHUNI
     Route::apiResource('penghuni', \App\Http\Controllers\Api\PenghuniController::class);
 
-    // ===== Greenaura - Staff =====
+    // MODUL STAFF
     Route::apiResource('staff', \App\Http\Controllers\Api\StaffController::class);
 
-    // ===== Evania - Inventaris Aset =====
+    // MODUL INVENTARIS ASET
     Route::apiResource('inventaris', \App\Http\Controllers\Api\InventarisController::class)->parameters(['inventaris' => 'inventaris']);
 });
