@@ -53,7 +53,7 @@
         </select>
         @error('staff_id')<div class="error-text">{{ $message }}</div> @enderror
     </div>
-    
+
     <div class="field full">
         <label>Fasilitas dalam kamar</label>
         @php $terpilih = old('fasilitas', array_filter(array_map('trim', explode(',', $kamar->fasilitas ?? '')))); @endphp

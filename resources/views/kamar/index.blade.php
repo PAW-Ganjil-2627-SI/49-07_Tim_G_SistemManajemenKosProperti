@@ -24,7 +24,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>No</th><th>Kode</th><th>Tipe</th><th>Ukuran</th>
+                        <th>No</th><th>Kode</th><th>Staff</th><th>Tipe</th><th>Ukuran</th>
                         <th>Harga Sewa / Bulan</th><th>Fasilitas</th><th>Status</th><th>Aksi</th>
                     </tr>
                 </thead>
@@ -33,6 +33,7 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $kamar->kode_kamar }}</td>
+                        <td>{{ $kamar->staff->nama ?? 'Belum ditentukan' }}</td>
                         <td>{{ $kamar->tipe }}</td>
                         <td>{{ $kamar->panjang }} x {{ $kamar->lebar }} m</td>
                         <td>Rp {{ number_format($kamar->harga_sewa, 0, ',', '.') }}</td>
@@ -58,7 +59,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" class="empty">Belum ada data kamar yang cocok.</td></tr>
+                    <tr><td colspan="9" class="empty">Belum ada data kamar yang cocok.</td></tr>
                 @endforelse
                 </tbody>
             </table>

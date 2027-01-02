@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kamar;
+use App\Models\Staff;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -10,7 +11,8 @@ class KamarController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Kamar::query();
+        $query = Kamar::with('staff');
+        $kamars = $query->orderByRaw('staff_id IS NULL DESC')->orderBy('id_kamar')->get();
 
         if ($request->filled('cari')) {
             $cari = $request->cari;
@@ -31,7 +33,10 @@ class KamarController extends Controller
 
     public function create()
     {
-        return view('kamar.create', ['kamar' => new Kamar()]);
+        return view('kamar.create', [
+            'kamar' => new Kamar(),
+            'daftar' => Staff::orderBy('nama')->get,
+            ]);
     }
 
     public function store(Request $request)
@@ -50,7 +55,8 @@ class KamarController extends Controller
 
     public function edit(Kamar $kamar)
     {
-        return view('kamar.edit', compact('kamar'));
+        $daftar = Staff::orderBy('nama')->get();
+        return view('kamar.edit', compact('kamar', 'daftar'));
     }
 
     public function update(Request $request, Kamar $kamar)
@@ -84,6 +90,7 @@ class KamarController extends Controller
             'fasilitas' => ['nullable', 'array'],
             'fasilitas.*' => [Rule::in(['Kasur', 'Lemari', 'WiFi', 'AC', 'Kamar Mandi Dalam'])],
             'keterangan' => ['nullable', 'string', 'max:1000'],
+            'staff_id' => ['nullable', 'exists:staff,id'],
         ]);
     }
 }
