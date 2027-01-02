@@ -17,6 +17,6 @@ class Penghuni extends Model
     {
         return $this->belongsTo(
             Kamar::class, 'id_kamar');
-        )
+        );
     }
 }
