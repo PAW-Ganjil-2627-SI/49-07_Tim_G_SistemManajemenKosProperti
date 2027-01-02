@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Inventaris;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Models\Kamar;
 
 class InventarisController extends Controller
 {
@@ -42,6 +43,8 @@ class InventarisController extends Controller
             'inventaris' => new Inventaris(),
             'daftarMerek' => $daftarMerek,
         ]);
+
+        $daftarKamar = Kamar::orderBy ('kode_kamar')->get();
     }
 
     public function store(Request $request)
@@ -62,6 +65,11 @@ class InventarisController extends Controller
         $daftarMerek = Inventaris::query()->distinct()->orderBy('merek')->pluck('merek');
 
         return view('inventaris.edit', compact('inventaris', 'daftarMerek'));
+        return view('inventaris.create', [
+            'inventaris' => new Inventaris(),
+            'daftarMerek' => $daftarMerek,
+            'daftarKamar' => $daftarKamar
+        ]);
     }
 
     public function update(Request $request, Inventaris $inventaris)
@@ -87,6 +95,7 @@ class InventarisController extends Controller
             'merek' => ['required', 'string', 'max:50'],
             'kondisi' => ['required', Rule::in(Inventaris::KONDISI)],
             'keterangan' => ['nullable', 'string', 'max:255'],
+            'kamar_id' => ['nullable', 'exists;kamar, id_kamar'],
         ]);
     }
 }

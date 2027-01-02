@@ -12,8 +12,12 @@ class Inventaris extends Model
     protected $table = 'inventaris';
 
     // Kolom yang boleh diisi lewat create() dan update()
-    protected $fillable = ['lokasi', 'barang', 'merek', 'kondisi', 'keterangan'];
+    protected $fillable = ['lokasi', 'barang', 'merek', 'kondisi', 'keterangan', 'kamar_id'];
 
+    public function kamar()
+    {
+        return $thiis->belongsTo(Kamar::class, 'kamar_id', "id_kamar");
+    }
     // Pilihan untuk dropdown dan radio di form
     public const KONDISI = ['Baik', 'Rusak Ringan', 'Rusak Berat'];
 
