@@ -21,6 +21,6 @@ class Staff extends Model
         'area_kerja',
     ];
     public function Kamar(){
-        
+        return $this->hasMany(Kamar::class);
     }
 }

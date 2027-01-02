@@ -26,8 +26,8 @@ class KamarController extends Controller
         }
 
         $kamars = $query->orderBy('id_kamar')->get();
-
-        return view('kamar.index', compact('kamars'));
+        $daftar = Staff::withCount('kamar')->orderBy('nama')->get();
+        return view('kamar.index', compact('kamars', 'daftar'));
     }
 
     public function create()

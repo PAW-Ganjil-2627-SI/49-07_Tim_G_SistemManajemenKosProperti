@@ -19,6 +19,12 @@
         <a class="btn btn-primary" href="{{ route('kamar.create') }}">+ Tambah Kamar</a>
     </form>
 
+    <dic class="panel panel-body">
+        <strong>Jumlah kamar per staff</strong>
+        <ul>
+            @foreach ($daftar as $item)
+                <li>{{$item->nama}}:{{$item->kamar_count}}kamar</li>
+
     <section class="panel">
         <div class="table-wrap">
             <table>
