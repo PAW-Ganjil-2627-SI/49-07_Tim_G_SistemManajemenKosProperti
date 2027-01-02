@@ -20,4 +20,7 @@ class Staff extends Model
         'no_telepon',
         'area_kerja',
     ];
+    public function Kamar(){
+        
+    }
 }

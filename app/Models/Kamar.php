@@ -19,5 +19,9 @@ class Kamar extends Model
         'status',
         'fasilitas',
         'keterangan',
+        'staff_id'
     ];
+    public function staff(){
+        return $this->belongsTo(Staff::class);
+    }
 }
