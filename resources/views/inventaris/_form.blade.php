@@ -29,7 +29,7 @@
     <div class="field">
         <label for="merek">Merek</label>
         <input type="text" id="merek" name="merek" list="daftar-merek" maxlength="50"
-               value="{{ old('merek', $inventaris->merek) }}" placeholder="Contoh: Panasonic" required>
+            value="{{ old('merek', $inventaris->merek) }}" placeholder="Contoh: Panasonic" required>
         <datalist id="daftar-merek">
             @foreach ($daftarMerek ?? [] as $merek)
                 <option value="{{ $merek }}">
@@ -38,6 +38,8 @@
         @error('merek') <div class="error-text">{{ $message }}</div> @enderror
     </div>
 
+    <div class="field>
+    
     <div class="field">
         <label for="kondisi">Kondisi</label>
         <select id="kondisi" name="kondisi" required>
