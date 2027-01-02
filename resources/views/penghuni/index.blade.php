@@ -9,8 +9,17 @@
 
     <div class="toolbar">
         <input type="text" class="input" placeholder="Cari nama penghuni...">
-        <select class="input">
-            <option>Filter</option>
+        <form method="GET"
+            action="{{ route('penghuni.index') }}">
+            <select name="kamar_id" class="input">
+                <option value="">Semua kamar</option>
+                @foreach ($kamars as $k)
+                <option value="{{ $k->id_kamar }}"
+                @selected(request('kamar_id')== $k->id_kamar)> {{ $k->kode_kamar }} </option>
+                @endforeach
+
+                
+             <option>Filter</option>
         </select>
         <a href="{{ route('penghuni.create') }}" class="btn btn-primary">+ Tambah Penghuni</a>
     </div>

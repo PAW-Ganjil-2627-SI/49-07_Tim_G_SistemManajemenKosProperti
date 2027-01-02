@@ -10,6 +10,6 @@ class Penghuni extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'nama', 'no_ktp', 'pekerjaan', 'no_hp', 'kontak_darurat', 'no_kamar',
+        'nama', 'no_ktp', 'pekerjaan', 'no_hp', 'kontak_darurat', 'no_kamar', 'kamar_id',
     ];
 }

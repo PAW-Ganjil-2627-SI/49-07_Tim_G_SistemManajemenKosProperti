@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Penghuni;
+use App\Models\Kamar;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -22,13 +22,22 @@ class PenghuniController extends Controller
 
     public function index()
     {
-        $penghuni = Penghuni::orderBy('id')->get();
-        return view('penghuni.index', compact('penghuni'));
+        $kamars = Kamar::orderBy('kode_kamar')->get();
+        $query = Penghuni::with('kamar')->orderBy('id');
+        if ($request->filled('kamar_id')) {
+            $query->where('kamar_id', $request->kamar_id);
+        }
+        $penghuni = $query->get();
+        return view('penghuni.index', compact('penghuni', 'kamars'));
     }
 
     public function create()
     {
-        return view('penghuni.create', ['penghuni' => new Penghuni]);
+        $kamars = Kamar::orderBy('kode_kamar')->get();
+        return view('penghuni.create', [
+            'penghuni' => new Penghuni,
+            'kamars' => $kamars,
+        ]);
     }
 
     public function store(Request $request)
@@ -46,7 +55,9 @@ class PenghuniController extends Controller
 
     public function edit(Penghuni $penghuni)
     {
-        return view('penghuni.edit', compact('penghuni'));
+        $kamars = Kamar::orderBy('kode_kamar')->get();
+        return view('penghuni.edit',
+        compact('penghuni', 'kamars'));
     }
 
     public function update(Request $request, Penghuni $penghuni)

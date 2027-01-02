@@ -14,14 +14,18 @@
     </div>
 
     <div class="field">
-        <label for="pekerjaan">Pekerjaan</label>
-        <select id="pekerjaan" name="pekerjaan">
-            <option value="">-- Pilih --</option>
-            <option value="Mahasiswa" {{ old('pekerjaan', $penghuni->pekerjaan) == 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
-            <option value="Karyawan" {{ old('pekerjaan', $penghuni->pekerjaan) == 'Karyawan' ? 'selected' : '' }}>Karyawan</option>
-            <option value="Lainnya" {{ old('pekerjaan', $penghuni->pekerjaan) == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+        <label for="kamar_id">Kamar</label>
+        <select id="kamar_id" name="kamar_id">
+            <option value="">-- Pilih Kamar --</option>
+            @foreach ($kamars as $k)
+            <option value="{{ $k -> id_kamar }}"
+            @selected(old('kamar_id',
+            $penghuni->kamar_id) == $k->id_kamar) > 
+            {{ $k->kode_kamar}}
+</option>
+@endforeach
         </select>
-        @error('pekerjaan') <div class="error-text">{{ $message }}</div> @enderror
+        @error('kamar_id') <div class="error-text">{{ $message }}</div> @enderror
     </div>
 
     <div class="field">
