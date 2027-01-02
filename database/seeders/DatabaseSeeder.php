@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             ['username' => 'staff'],
             ['password' => 'staff12345', 'role' => 'staff']
         );
+<<<<<<< HEAD
 
         // Data contoh tiap modul
         $this->call([
@@ -27,5 +28,7 @@ class DatabaseSeeder extends Seeder
             StaffSeeder::class,
             InventarisSeeder::class,
         ]);
+=======
+>>>>>>> 8ee5911e8e12af2f91ba3e8b8993c09f41cd9ddb
     }
 }

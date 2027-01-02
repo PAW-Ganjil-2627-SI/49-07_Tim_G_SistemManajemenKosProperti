@@ -1,4 +1,3 @@
-{{-- Isian form dipakai bersama oleh create.blade.php dan edit.blade.php --}}
 <div class="form-grid">
     <div class="field">
         <label for="lokasi">Lokasi</label>
@@ -37,9 +36,11 @@
         </datalist>
         @error('merek') <div class="error-text">{{ $message }}</div> @enderror
     </div>
-
-    <div class="field>
     
+    //create dan edit
+    <div class="field>
+    <label for="kamar_id">
+
     <div class="field">
         <label for="kondisi">Kondisi</label>
         <select id="kondisi" name="kondisi" required>
