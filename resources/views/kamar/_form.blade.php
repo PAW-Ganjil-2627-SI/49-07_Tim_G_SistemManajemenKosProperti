@@ -44,7 +44,18 @@
     </div>
 
     <div class="field full">
+        <div class="field">
         <label>Fasilitas dalam kamar</label>
+            <select id="staff_id" name="staff_id">
+                <option value="">Belum ditentukan</option>
+                    @foreach ($daftar as $item)
+                        <option value="{{$item->id}}"
+                            @selected(old('staff_id', $kamar->staff_id)==$item->id)>{{$item->nama}}
+                        </option>
+                    @endforeach
+            </select>
+        @error('staff_id')<div class="error-text">{{$message}}</div>@enderror
+        </div>  
         @php $terpilih = old('fasilitas', array_filter(array_map('trim', explode(',', $kamar->fasilitas ?? '')))); @endphp
         <div class="checks">
             @foreach (['Kasur', 'Lemari', 'WiFi', 'AC', 'Kamar Mandi Dalam'] as $fasilitas)

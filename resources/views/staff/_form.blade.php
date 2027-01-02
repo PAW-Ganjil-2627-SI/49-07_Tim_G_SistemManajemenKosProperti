@@ -30,3 +30,4 @@
   <label for="area_kerja">Area Kerja</label>
   <input type="text" id="area_kerja" name="area_kerja" placeholder="Lantai 1" value="{{ old('area_kerja', $staff->area_kerja ?? '') }}" required>
 </div>
+
