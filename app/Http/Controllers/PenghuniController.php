@@ -31,7 +31,14 @@ class PenghuniController extends Controller
         return view('penghuni.index', compact('penghuni', 'kamars'));
     }
 
-
+    public function create()
+    {
+        $kamars = Kamar::orderBy('kode_kamar')->get();
+        return view('penghuni.create', [
+            'penghuni' => new Penghuni,
+            'kamars' => $kamars,
+        ]);
+    }
 
     public function store(Request $request)
     {
