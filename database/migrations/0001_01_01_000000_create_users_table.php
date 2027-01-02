@@ -8,12 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Login kelompok SJB pakai USERNAME (bukan email) + ROLE (admin / staff)
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('username')->unique();
             $table->string('password');
-            $table->string('role', 20)->default('staff'); // admin | staff
+            $table->string('role', 20)->default('staff');
             $table->rememberToken();
             $table->timestamps();
         });
