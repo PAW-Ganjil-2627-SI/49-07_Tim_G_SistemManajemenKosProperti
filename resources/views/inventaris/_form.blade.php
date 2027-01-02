@@ -1,4 +1,3 @@
-{{-- Isian form dipakai bersama oleh create.blade.php dan edit.blade.php --}}
 <div class="form-grid">
     <div class="field">
         <label for="lokasi">Lokasi</label>

@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Dijalankan saat: php artisan migrate
     public function up()
     {
         Schema::create('inventaris', function (Blueprint $table) {
